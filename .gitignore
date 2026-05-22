@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.vite/
+
+# backend
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.env
+.env.*
+!.env.example
+
+*.log
+db.sqlite3
+media/
+staticfiles/
+
+#  OS
+.DS_Store
+.vscode/
+.idea/
+
+coverage/
+htmlcov/
+.pytest_cache/
