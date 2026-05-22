@@ -4,7 +4,7 @@ import "./App.css";
 type HealthResponse = {
   status: string;
   message: string;
-}
+};
 
 function App() {
   const [message, setMessage] = useState<string>("loading");
@@ -12,14 +12,14 @@ function App() {
   useEffect(() => {
     async function fetchHealth() {
       try {
-      const response = await fetch("http://localhost:8000/api/health");
-      const data: HealthResponse = await response.json();
-      setMessage(data.message);
-    } catch {
-      setMessage("error");
+        const response = await fetch("http://localhost:8000/api/health");
+        const data: HealthResponse = await response.json();
+        setMessage(data.message);
+      } catch {
+        setMessage("error");
+      }
     }
-  }
-  fetchHealth();
+    fetchHealth();
   }, []);
 
   return (
