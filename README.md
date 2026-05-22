@@ -3,6 +3,7 @@
 
 # StudySync
 
+Here are the [Figma designs.](https://www.figma.com/design/zEsawLYCeYfgm63YY7D5lV/StudySync?node-id=10-46&t=FkxeJhT1pVCwYOH5-1).
 ## Setup:
 
 ### Frontend
