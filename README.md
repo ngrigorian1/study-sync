@@ -62,16 +62,5 @@ python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
-## Components
-
-### PublicNavbar
-Located in `frontend/src/components/anon/PublicNavbar.tsx`
-
-A navbar for users who are not logged in. It shows the links to Browse Sessions and About, along with Log In and Sign Up buttons. On mobile, it turns into a hamburger menu.
-
-Open [localhost:8000/admin/](http://localhost:8000/admin/) and log in with the superuser account you created to access the database.
-
-### To run the app:
-
-Cd into the frontend and backend in two separate terminals, and `run npm run dev` and `python manage.py runserver` respectively.
-The app will run on localhost:3000/.
+## To Run the App :
+Cd into the frontend and backend in two separate terminals, and run npm run dev and python manage.py runserver respectively. The app will run on localhost:3000/.
