@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./App.css";
+import Footer from "./components/Footer";
 
 type HealthResponse = {
   status: string;
@@ -25,6 +26,7 @@ function App() {
   return (
     <>
       <p>{message}</p>
+      <Footer />
     </>
   );
 }
