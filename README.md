@@ -63,4 +63,4 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 ## To Run the App :
-Cd into the frontend and backend in two separate terminals, and run npm run dev and python manage.py runserver respectively. The app will run on localhost:3000/.
+Cd into the frontend and backend in two separate terminals, and `run npm run dev` and `python manage.py runserver` respectively. The app will run on localhost:3000/.
