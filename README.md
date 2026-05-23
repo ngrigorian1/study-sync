@@ -67,8 +67,7 @@ python manage.py runserver
 ### PublicNavbar
 Located in `frontend/src/components/anon/PublicNavbar.tsx`
 
-A responsive navbar for unauthenticated users. Includes links to Browse Sessions and About, along with Log In and Sign Up buttons. Collapses into a hamburger menu on mobile.
-
+A navbar for users who are not logged in. It shows the links to Browse Sessions and About, along with Log In and Sign Up buttons. On mobile, it turns into a hamburger menu.
 
 Open [localhost:8000/admin/](http://localhost:8000/admin/) and log in with the superuser account you created to access the database.
 
