@@ -62,8 +62,15 @@ python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
+## Components
 
-Open [localhost:8000/admin/](http://localhost:8000/admin/) and log in with the superuser account you created to access the db.
+### PublicNavbar
+Located in `frontend/src/components/anon/PublicNavbar.tsx`
+
+A responsive navbar for unauthenticated users. Includes links to Browse Sessions and About, along with Log In and Sign Up buttons. Collapses into a hamburger menu on mobile.
+
+
+Open [localhost:8000/admin/](http://localhost:8000/admin/) and log in with the superuser account you created to access the database.
 
 ### To run the app:
 
