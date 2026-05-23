@@ -64,3 +64,10 @@ python manage.py runserver
 ```
 ## To Run the App :
 Cd into the frontend and backend in two separate terminals, and `run npm run dev` and `python manage.py runserver` respectively. The app will run on localhost:3000/.
+
+## Technologies Used
+
+* **Frontend:** React, TypeScript, Tailwind CSS v4.0, Vite
+* **Backend:** Python, Django
+* **Database:** PostgreSQL
+* **Design & Tools:** Figma, Git, GitHub
