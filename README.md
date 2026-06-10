@@ -62,10 +62,12 @@ python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
+## To Run the App :
+Cd into the frontend and backend in two separate terminals, and `run npm run dev` and `python manage.py runserver` respectively. The app will run on localhost:3000/.
 
-Open [localhost:8000/admin/](http://localhost:8000/admin/) and log in with the superuser account you created to access the db.
+## Technologies Used
 
-### To run the app:
-
-Cd into the frontend and backend in two separate terminals, and `run npm run dev` and `python manage.py runserver` respectively.
-The app will run on localhost:3000/.
+* **Frontend:** React, TypeScript, Tailwind CSS v4.0, Vite
+* **Backend:** Python, Django
+* **Database:** PostgreSQL
+* **Design & Tools:** Figma, Git, GitHub
