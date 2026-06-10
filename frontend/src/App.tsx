@@ -8,7 +8,10 @@ function App() {
     <>
       <PublicNavbar />
       <Routes>
-        <Route path="/profile/:userId" element={<div>Profile Page Coming Soon</div>} />
+        <Route
+          path="/profile/:userId"
+          element={<div>Profile Page Coming Soon</div>}
+        />
       </Routes>
       <Footer />
     </>
