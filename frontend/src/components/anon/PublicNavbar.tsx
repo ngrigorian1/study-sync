@@ -1,6 +1,5 @@
-"use client";
-
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function PublicNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -8,15 +7,15 @@ export default function PublicNavbar() {
   return (
     <nav className="w-full border-b border-gray-200 bg-white px-6 py-3">
       <div className="flex items-center justify-between">
-        <a href="/">
+        <Link to="/">
           <img src="/logo.png" alt="StudySync logo" className="h-10 w-auto" />
-        </a>
+        </Link>
 
         <div className="hidden md:flex items-center gap-6">
-          <a href="/sessions" className="text-gray-700 hover:text-gray-900 text-sm">Browse Sessions</a>
-          <a href="/about" className="text-gray-700 hover:text-gray-900 text-sm">About</a>
-          <a href="/login" className="border border-gray-300 rounded-full px-4 py-1.5 text-sm text-gray-700 hover:bg-gray-100">Log In</a>
-          <a href="/signup" className="bg-purple-500 text-white rounded-full px-4 py-1.5 text-sm hover:bg-purple-600">Sign Up</a>
+          <Link to="/sessions" className="text-gray-700 hover:text-gray-900 text-sm">Browse Sessions</Link>
+          <Link to="/about" className="text-gray-700 hover:text-gray-900 text-sm">About</Link>
+          <Link to="/login" className="border border-gray-300 rounded-full px-4 py-1.5 text-sm text-gray-700 hover:bg-gray-100">Log In</Link>
+          <Link to="/signup" className="bg-purple-500 text-white rounded-full px-4 py-1.5 text-sm hover:bg-purple-600">Sign Up</Link>
         </div>
 
         <button className="md:hidden text-gray-700 p-1" onClick={() => setMenuOpen(!menuOpen)}>
@@ -34,10 +33,10 @@ export default function PublicNavbar() {
 
       {menuOpen && (
         <div className="md:hidden flex flex-col gap-3 mt-3 pb-3">
-          <a href="/sessions" className="text-gray-700 text-sm">Browse Sessions</a>
-          <a href="/about" className="text-gray-700 text-sm">About</a>
-          <a href="/login" className="text-gray-700 text-sm">Log In</a>
-          <a href="/signup" className="bg-purple-500 text-white rounded-full px-4 py-1.5 text-sm text-center hover:bg-purple-600">Sign Up</a>
+          <Link to="/sessions" className="text-gray-700 text-sm">Browse Sessions</Link>
+          <Link to="/about" className="text-gray-700 text-sm">About</Link>
+          <Link to="/login" className="text-gray-700 text-sm">Log In</Link>
+          <Link to="/signup" className="bg-purple-500 text-white rounded-full px-4 py-1.5 text-sm text-center hover:bg-purple-600">Sign Up</Link>
         </div>
       )}
     </nav>
