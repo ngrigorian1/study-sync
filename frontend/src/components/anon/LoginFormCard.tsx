@@ -1,46 +1,117 @@
+import { useState } from "react";
+
 export default function LoginFormCard() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = () => {
+    console.log("TODO: call POST /api/auth/login", {
+      email,
+      password,
+    });
+  };
+
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-sm">
-      <h2 className="text-2xl font-bold mb-1">
-        Log in to <span className="text-purple-500">StudySync</span>
+    <div
+      className="w-full max-w-[470px] rounded-3xl border border-gray-200 bg-white px-10 py-8 shadow-lg"
+      style={{ fontFamily: "Inter, sans-serif" }}
+    >
+      <h2 className="josefin-heading text-4xl font-semibold leading-tight text-black">
+        Log in to Study<span className="text-ss-purple">Sync</span>
       </h2>
-      <p className="text-gray-500 text-sm mb-6">Glad to see you again!</p>
 
-      <label className="block text-sm font-medium mb-1">Email</label>
-      <input
-        type="email"
-        placeholder="johndoe@email.com"
-        className="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
-      />
-
-      <label className="block text-sm font-medium mb-1">Password</label>
-      <input
-        type="password"
-        placeholder="Enter your password"
-        className="w-full border border-gray-300 rounded-lg px-3 py-2 mb-5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
-      />
-
-      <button className="w-full bg-purple-500 hover:bg-purple-600 text-white font-semibold py-2 rounded-lg mb-4">
-        Log In
-      </button>
-
-      <div className="flex items-center gap-2 mb-4">
-        <hr className="flex-1 border-gray-200" />
-        <span className="text-gray-400 text-xs">or continue with</span>
-        <hr className="flex-1 border-gray-200" />
-      </div>
-
-      <button className="w-full flex items-center justify-center gap-2 border border-gray-300 rounded-lg py-2 text-sm hover:bg-gray-50">
-        <img src="https://www.svgrepo.com/show/475656/google-color.svg" className="w-4 h-4" alt="Google" />
-        Continue with Google
-      </button>
-
-      <p className="text-center text-xs text-gray-500 mt-4">
-        Don't have an account?{" "}
-        <a href="/signup" className="text-purple-500 font-medium">
-          Sign up
-        </a>
+      <p className="mt-1 text-base text-gray-500">
+        Glad to see you again!
       </p>
+
+      <div className="mt-6 flex flex-col gap-6">
+        <div>
+          <label className="text-base font-bold text-black">Email</label>
+
+          <div className="relative mt-2">
+            <svg
+              className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+
+            <input
+              type="email"
+              placeholder="johndoe@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full rounded-md border border-gray-300 px-4 py-3 pl-11 text-base outline-none focus:border-ss-purple"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="text-base font-bold text-black">Password</label>
+
+          <div className="relative mt-2">
+            <svg
+              className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+              />
+            </svg>
+
+            <input
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-md border border-gray-300 px-4 py-3 pl-11 text-base outline-none focus:border-ss-purple"
+            />
+          </div>
+        </div>
+
+        <button
+          onClick={handleLogin}
+          className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600"
+        >
+          Log In
+        </button>
+
+        <div className="my-2 flex items-center gap-4">
+          <div className="h-px flex-1 bg-gray-300" />
+          <span className="text-sm text-gray-500">or continue with</span>
+          <div className="h-px flex-1 bg-gray-300" />
+        </div>
+
+        <button className="mx-auto flex w-[82%] items-center justify-center gap-3 rounded-md border border-gray-300 bg-white py-3 text-sm font-semibold hover:bg-gray-50">
+          <img
+            src="https://www.google.com/favicon.ico"
+            alt="Google"
+            className="h-5 w-5"
+          />
+          Continue with Google
+        </button>
+
+        <p className="mt-2 text-center text-base text-gray-500">
+          Don't have an account?{" "}
+          <a href="/signup" className="font-medium text-ss-purple no-underline">
+            Sign up
+          </a>
+        </p>
+      </div>
     </div>
   );
 }
