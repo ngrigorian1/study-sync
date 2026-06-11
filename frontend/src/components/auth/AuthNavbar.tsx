@@ -5,6 +5,11 @@ import { Link } from "react-router-dom";
 export default function AuthNavbar() {
   const [open, setOpen] = useState(false);
 
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.href = "/login";
+  };
+
   return (
     <nav className="w-full border-b border-gray-200 bg-white px-6 py-3">
       <div className="flex items-center justify-between">
@@ -31,7 +36,10 @@ export default function AuthNavbar() {
                 <Link to="/profile" className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-gray-50 text-gray-700">
                   <User size={16} /> Profile
                 </Link>
-                <button className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-gray-50 w-full text-left text-red-500">
+                <button
+                  onClick={handleLogout}
+                  className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-gray-50 w-full text-left text-red-500"
+                >
                   <LogOut size={16} /> Logout
                 </button>
               </div>
