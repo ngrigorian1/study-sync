@@ -2,16 +2,36 @@ import SignUpFormCard from "../../components/anon/SignUpFormCard";
 
 export default function SignupPage() {
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      <div className="hidden md:flex flex-1 max-w-[60%] overflow-hidden">
-        <img
-          src="/landing-background 1.png"
-          alt="Students studying"
-          className="w-full h-full object-cover"
-        />
+    <div className="min-h-[calc(100vh-130px)] bg-gray-50">
+      {/* Desktop layout */}
+      <div className="hidden lg:flex min-h-[calc(100vh-130px)]">
+        <div className="flex-[1.25] overflow-hidden">
+          <img
+            src="/landing-background1.png"
+            alt="Students studying"
+            className="h-full w-full scale-125 object-contain object-left"
+          />
+        </div>
+
+        <div className="flex items-center justify-center px-10">
+          <SignUpFormCard />
+        </div>
       </div>
-      <div className="flex-1 flex items-center justify-center p-10">
-        <SignUpFormCard />
+
+      {/* Mobile layout */}
+      <div className="flex flex-col lg:hidden">
+        <div className="flex justify-center px-4 py-6">
+          <SignUpFormCard />
+        </div>
+
+        {/* Mobile image below form */}
+        <div className="block overflow-hidden lg:hidden">
+          <img
+            src="/landing-background1.png"
+            alt="Students studying"
+            className="-translate-x-20 scale-135 w-full object-contain"
+          />
+        </div>
       </div>
     </div>
   );
