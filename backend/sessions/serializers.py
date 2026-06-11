@@ -1,8 +1,9 @@
 from rest_framework import serializers
 from .models import StudySession, SessionMembership
-from django.db.models import Count
+from django.db.models import Count, Avg
 from django.utils import timezone
 from courses.models import Course
+from reviews.models import Review
 
 class SessionListSerializer(serializers.ModelSerializer):
     host_id = serializers.IntegerField(source="host.id")
@@ -48,8 +49,17 @@ class SessionListSerializer(serializers.ModelSerializer):
         return obj.current_members >= obj.max_members
 
     def get_avg_member_rating(self, obj):
-        # TODO: Implement this when we have ratings
-        return None
+        member_user_ids = SessionMembership.objects.filter(
+            session=obj
+        ).values_list("user_id", flat=True)
+        avgs = []
+        for user_id in member_user_ids:
+            result = Review.objects.filter(reviewee_id=user_id).aggregate(avg=Avg("rating"))
+            if result["avg"] is not None:
+                avgs.append(result["avg"])
+        if not avgs:
+            return None
+        return round(sum(avgs) / len(avgs), 1)
 
     def get_user_has_joined(self, obj):
         joined_ids = self.context.get('joined_ids', set())
