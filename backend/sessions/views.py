@@ -3,13 +3,23 @@ from django.utils import timezone
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 
 from .models import StudySession, SessionMembership
-from .serializers import SessionListSerializer
+from .serializers import SessionListSerializer, SessionCreateSerializer
 
 class SessionListView(APIView):
-    permission_classes = [AllowAny]
+    def get_permissions(self):
+        if self.request.method == "POST":
+            return [IsAuthenticated()]
+        return [AllowAny()]
+
+    def post(self, request):
+        serializer = SessionCreateSerializer(data=request.data, context={"request": request})
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        session_data = serializer.save()
+        return Response(session_data, status=status.HTTP_201_CREATED)
 
     def get(self, request):
         view = request.query_params.get("view", "all")
