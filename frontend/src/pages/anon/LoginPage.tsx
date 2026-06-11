@@ -8,7 +8,7 @@ export default function LoginPage() {
         <img
           src="/landing-background1.png"
           alt="Students studying together"
-          className="-translate-x-44 scale-115 max-w-none object-contain"
+          className="-translate-x-95 scale-100 max-w-none object-contain"
         />
       </div>
 

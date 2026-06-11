@@ -9,11 +9,11 @@ export default function SignupPage() {
           <img
             src="/landing-background1.png"
             alt="Students studying"
-            className="h-full w-full scale-125 object-contain object-left"
+            className="-translate-x-95 scale-100 max-w-none object-contain"
           />
         </div>
 
-        <div className="flex items-center justify-center px-10">
+        <div className="flex items-center justify-center py-10 px-10">
           <SignUpFormCard />
         </div>
       </div>
