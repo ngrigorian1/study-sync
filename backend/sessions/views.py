@@ -87,3 +87,67 @@ class SessionListView(APIView):
         )
 
         return Response({"sessions":serializer.data})
+
+class SessionJoinView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, session_id):
+        try:
+            session = (
+                StudySession.objects
+                .select_related("course", "host")
+                .annotate(current_members=Count("memberships"))
+                .get(id=session_id)
+            )
+        except StudySession.DoesNotExist:
+            return Response(
+                {"error": "Session not found."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        now = timezone.now()
+        today = now.date()
+        current_time = now.time()
+
+        if SessionMembership.objects.filter(user=request.user, session=session).exists():
+            return Response(
+                {"error": "You have already joined this session."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if session.session_date < today or (
+            session.session_date == today and session.end_time <= current_time
+        ):
+            return Response(
+                {"error": "This session has already ended."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if session.current_members >= session.max_members:
+            return Response(
+                {"error": "This session is full."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        
+        SessionMembership.objects.create(user=request.user, session=session)
+
+        session = (
+            StudySession.objects
+            .select_related("course", "host")
+            .annotate(current_members=Count("memberships"))
+            .get(id=session.id)
+        )
+
+        joined_ids = {session.id}
+        session_data = SessionListSerializer(
+            session,
+            context={"request": request, "joined_ids": joined_ids},
+        ).data
+
+        return Response(
+            {
+                "message": "You joined this session successfully.",
+                "session": session_data,
+            },
+            status=status.HTTP_200_OK,
+        )
