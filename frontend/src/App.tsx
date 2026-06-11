@@ -1,15 +1,18 @@
 import "./App.css";
 import { Routes, Route } from "react-router-dom";
+import PublicNavbar from "./components/anon/PublicNavbar";
+import AuthNavbar from "./components/auth/AuthNavbar";
 import Footer from "./components/Footer";
 import BrowseSessionsPage from "./pages/anon/BrowseSessionsPage";
 import SignupPage from "./pages/anon/SignupPage";
 import LoginPage from "./pages/anon/LoginPage";
-import AuthNavbar from "./components/auth/AuthNavbar";
 
 function App() {
+  const isAuthenticated = false;
+
   return (
     <>
-      <AuthNavbar />
+      {isAuthenticated ? <AuthNavbar /> : <PublicNavbar />}
       <Routes>
         <Route path="/sessions" element={<BrowseSessionsPage />} />
         <Route path="/signup" element={<SignupPage />} />
