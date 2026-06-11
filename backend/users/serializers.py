@@ -2,6 +2,8 @@ from django.contrib.auth.models import User
 from rest_framework import serializers
 from courses.models import UserCourse
 from .models import Profile
+from django.db.models import Avg
+from reviews.models import Review
 
 
 class RegisterSerializer(serializers.Serializer):
@@ -64,8 +66,10 @@ class ProfileSerializer(serializers.ModelSerializer):
         return obj.user.hosted_sessions.count()
 
     def get_avg_rating(self, obj):
-        # TODO: compute from ratings once Ratings model is built
-        return None
+        result = Review.objects.filter(reviewee=obj.user).aggregate(avg=Avg("rating"))
+        avg = result["avg"]
+        return round(avg, 1) if avg is not None else None
+
 
     def validate_class_of(self, value):
         if value is not None and (value < 2000 or value > 2100):
