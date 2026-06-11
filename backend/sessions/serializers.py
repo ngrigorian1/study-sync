@@ -2,6 +2,7 @@ from rest_framework import serializers
 from .models import StudySession, SessionMembership
 
 class SessionListSerializer(serializers.ModelSerializer):
+    host_id = serializers.IntegerField(source="host.id")
     course = serializers.CharField(source="course.course_code")
     subject = serializers.CharField(source="course.subject")
     host_name = serializers.SerializerMethodField()
@@ -20,6 +21,7 @@ class SessionListSerializer(serializers.ModelSerializer):
             'title',
             'course',
             'subject',
+            'host_id',
             'host_name',
             'date',
             'start_time',
