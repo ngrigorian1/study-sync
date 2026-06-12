@@ -5,6 +5,7 @@ import SessionCard from "../../components/sessions/SessionCard";
 import FilterBar from "../../components/sessions/FilterBar";
 import FiltersDropdown from "../../components/sessions/FiltersDropdown";
 import SearchBar from "../../components/sessions/SearchBar";
+import BrowseHero from "../../components/sessions/BrowseHero";
 
 type ViewMode = "all" | "popular" | "recommended";
 type LocationFilter = "in_person" | "virtual" | "";
@@ -23,8 +24,8 @@ export default function BrowseSessionsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // debounced search, only updates 300ms after user stops typing
   const [debouncedSearch, setDebouncedSearch] = useState(search);
+
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search), 300);
     return () => clearTimeout(timer);
@@ -61,45 +62,58 @@ export default function BrowseSessionsPage() {
   }, [view, locationFilter, debouncedSearch, advancedFilters]);
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-8 flex flex-col gap-6">
-      {/* search bar and filters */}
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="w-full md:flex-1">
-          <SearchBar value={search} onChange={setSearch} />
+    <>
+      <BrowseHero />
+
+      <main className="max-w-6xl mx-auto px-4 py-8 flex flex-col gap-6">
+        {/* Search bar and filters */}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="w-full md:flex-1">
+            <SearchBar value={search} onChange={setSearch} />
+          </div>
+
+          <FiltersDropdown
+            filters={advancedFilters}
+            onApply={setAdvancedFilters}
+          />
+
+          <button className="flex items-center gap-1.5 bg-ss-purple hover:bg-purple-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors whitespace-nowrap">
+            <span className="text-base leading-none">+</span>
+            Create Session
+          </button>
         </div>
-        <FiltersDropdown
-          filters={advancedFilters}
-          onApply={setAdvancedFilters}
+
+        {/* Filter chips */}
+        <FilterBar
+          view={view}
+          locationFilter={locationFilter}
+          onViewChange={setView}
+          onLocationChange={setLocationFilter}
         />
-        <button className="flex items-center gap-1.5 bg-ss-purple hover:bg-purple-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors whitespace-nowrap">
-          <span className="text-base leading-none">+</span>
-          Create Session
-        </button>
-      </div>
 
-      {/* filter chips */}
-      <FilterBar
-        view={view}
-        locationFilter={locationFilter}
-        onViewChange={setView}
-        onLocationChange={setLocationFilter}
-      />
+        {/* Results */}
+        {loading && (
+          <p className="text-gray-500 text-sm">Loading sessions...</p>
+        )}
 
-      {/* result cards */}
-      {loading && <p className="text-gray-500 text-sm">Loading sessions...</p>}
-      {error && <p className="text-red-500 text-sm">{error}</p>}
-      {!loading && !error && sessions.length === 0 && (
-        <p className="text-gray-500 text-sm">
-          No sessions found. Try adjusting your filters.
-        </p>
-      )}
-      {!loading && !error && sessions.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {sessions.map((session) => (
-            <SessionCard key={session.id} session={session} />
-          ))}
-        </div>
-      )}
-    </main>
+        {error && (
+          <p className="text-red-500 text-sm">{error}</p>
+        )}
+
+        {!loading && !error && sessions.length === 0 && (
+          <p className="text-gray-500 text-sm">
+            No sessions found. Try adjusting your filters.
+          </p>
+        )}
+
+        {!loading && !error && sessions.length > 0 && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {sessions.map((session) => (
+              <SessionCard key={session.id} session={session} />
+            ))}
+          </div>
+        )}
+      </main>
+    </>
   );
 }
