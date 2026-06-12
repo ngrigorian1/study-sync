@@ -1,5 +1,5 @@
 import "./App.css";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import PublicNavbar from "./components/anon/PublicNavbar";
 import AuthNavbar from "./components/auth/AuthNavbar";
@@ -10,25 +10,30 @@ import LoginPage from "./pages/anon/LoginPage";
 import Hero from "./components/landing/Hero";
 import Features from "./components/landing/Features";
 import ProfilePage from "./pages/ProfilePage";
+import { getMe, type AuthUser } from "./api/auth";
+import { getToken, clearAuth } from "./auth/storage";
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const location = useLocation();
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((res) => {
-        if (res.ok) {
-          setIsAuthenticated(true);
-        } else {
-          setIsAuthenticated(false);
-        }
-      })
-      .catch(() => setIsAuthenticated(false));
-  }, []);
+    const token = getToken();
+    if (!token) {
+      setUser(null); 
+      return;
+    }
+    getMe(token)
+      .then((data) => setUser(data))
+      .catch(() => {
+        clearAuth();
+        setUser(null);
+      });
+  }, [location.pathname]);
 
   return (
     <>
-      {isAuthenticated ? <AuthNavbar /> : <PublicNavbar />}
+      {user ? <AuthNavbar user={user} /> : <PublicNavbar />}
       <Routes>
         <Route
           path="/"
