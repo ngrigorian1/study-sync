@@ -151,3 +151,23 @@ export async function joinSession(
 
   return data.session;
 }
+
+export type SessionMember = {
+  user_id: number;
+  name: string;
+};
+
+export async function fetchSessionMembers(
+  sessionId: number,
+): Promise<SessionMember[]> {
+  const base = import.meta.env.VITE_API_URL;
+
+  const res = await fetch(`${base}/api/sessions/${sessionId}/members/`);
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch session members");
+  }
+
+  const data = await res.json();
+  return data.members;
+}
