@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { register } from "../../api/auth";
+import { saveToken, saveUser } from "../../auth/storage";
 
 export default function SignUpFormCard() {
   const [firstName, setFirstName] = useState("");
@@ -6,13 +8,34 @@ export default function SignUpFormCard() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSignUp = () => {
-    console.log("TODO: call POST /api/auth/signup", {
-      firstName,
-      lastName,
-      email,
-      password,
-    });
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSignUp = async () => {
+    setError("");
+    setLoading(true);
+
+    try {
+      const data = await register(firstName, lastName, email, password);
+
+      saveToken(data.token);
+      saveUser(
+        data.user.id,
+        data.user.first_name,
+        data.user.last_name,
+        data.user.email,
+      );
+
+      window.location.href = "/sessions";
+    } catch (err) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Something went wrong. Please try again.");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -27,6 +50,12 @@ export default function SignUpFormCard() {
       <p className="mt-1 text-base text-gray-500">
         Welcome! Glad you&apos;re here.
       </p>
+
+      {error && (
+        <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
+          {error}
+        </p>
+      )}
 
       <div className="mt-5 flex flex-col gap-3">
         <div>
@@ -68,7 +97,7 @@ export default function SignUpFormCard() {
                 d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
               />
             </svg>
-            
+
             <input
               type="email"
               placeholder="johndoe@email.com"
@@ -109,9 +138,10 @@ export default function SignUpFormCard() {
 
         <button
           onClick={handleSignUp}
-          className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600"
+          disabled={loading}
+          className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Sign Up
+          {loading ? "Signing Up..." : "Sign Up"}
         </button>
 
         <div className="my-2 flex items-center gap-4">

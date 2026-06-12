@@ -1,14 +1,39 @@
 import { useState } from "react";
+import { login } from "../../api/auth";
+import { saveToken, saveUser } from "../../auth/storage";
 
 export default function LoginFormCard() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = () => {
-    console.log("TODO: call POST /api/auth/login", {
-      email,
-      password,
-    });
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async () => {
+    setError("");
+    setLoading(true);
+
+    try {
+      const data = await login(email, password);
+
+      saveToken(data.token);
+      saveUser(
+        data.user.id,
+        data.user.first_name,
+        data.user.last_name,
+        data.user.email,
+      );
+
+      window.location.href = "/sessions";
+    } catch (err) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Something went wrong. Please try again.");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -23,6 +48,12 @@ export default function LoginFormCard() {
       <p className="mt-1 text-base text-gray-500">
         Glad to see you again!
       </p>
+
+      {error && (
+        <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
+          {error}
+        </p>
+      )}
 
       <div className="mt-6 flex flex-col gap-6">
         <div>
@@ -85,9 +116,10 @@ export default function LoginFormCard() {
 
         <button
           onClick={handleLogin}
-          className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600"
+          disabled={loading}
+          className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Log In
+          {loading ? "Logging In..." : "Log In"}
         </button>
 
         <div className="my-2 flex items-center gap-4">
