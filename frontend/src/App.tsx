@@ -7,6 +7,7 @@ import Footer from "./components/Footer";
 import BrowseSessionsPage from "./pages/anon/BrowseSessionsPage";
 import SignupPage from "./pages/anon/SignupPage";
 import LoginPage from "./pages/anon/LoginPage";
+import DashboardPage from "./pages/DashboardPage";
 import Hero from "./components/landing/Hero";
 import Features from "./components/landing/Features";
 import ProfilePage from "./pages/ProfilePage";
@@ -48,6 +49,7 @@ function App() {
           <Route path="/sessions" element={<BrowseSessionsPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/profile/:userId" element={<ProfilePage />} />
         </Routes>
       </main>
