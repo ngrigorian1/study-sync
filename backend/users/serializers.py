@@ -4,6 +4,7 @@ from courses.models import UserCourse
 from .models import Profile
 from django.db.models import Avg
 from reviews.models import Review
+from sessions.utils import session_ended_q
 
 
 class RegisterSerializer(serializers.Serializer):
@@ -37,6 +38,8 @@ class ProfileSerializer(serializers.ModelSerializer):
     sessions_attended = serializers.SerializerMethodField()
     sessions_hosted = serializers.SerializerMethodField()
     avg_rating = serializers.SerializerMethodField()
+    upcoming_sessions_count = serializers.SerializerMethodField()
+    review_count = serializers.SerializerMethodField()
 
     class Meta:
         model = Profile
@@ -44,9 +47,9 @@ class ProfileSerializer(serializers.ModelSerializer):
             "user_id", "first_name", "last_name",
             "school", "major", "class_of", "bio", "availability",
             "avg_rating", "sessions_attended", "sessions_hosted",
-            "enrolled_courses",
+            "enrolled_courses", "upcoming_sessions_count", "review_count",
         ]
-        read_only_fields = ["user_id", "first_name", "last_name", "avg_rating", "sessions_attended", "sessions_hosted", "enrolled_courses"]
+        read_only_fields = ["user_id", "first_name", "last_name", "avg_rating", "sessions_attended", "sessions_hosted", "enrolled_courses", "upcoming_sessions_count", "review_count"]
         extra_kwargs = {
             "bio":          {"max_length": 500, "required": True, "allow_blank": False, "allow_null": False},
             "school":       {"required": True, "allow_blank": False, "allow_null": False},
@@ -60,7 +63,7 @@ class ProfileSerializer(serializers.ModelSerializer):
         return EnrolledCourseSerializer(qs, many=True).data
 
     def get_sessions_attended(self, obj):
-        return obj.user.memberships.count()
+        return obj.user.memberships.filter(session_ended_q("session")).count()
 
     def get_sessions_hosted(self, obj):
         return obj.user.hosted_sessions.count()
@@ -75,3 +78,9 @@ class ProfileSerializer(serializers.ModelSerializer):
         if value is not None and (value < 2000 or value > 2100):
             raise serializers.ValidationError("Enter a valid graduation year.")
         return value
+
+    def get_upcoming_sessions_count(self, obj):
+        return obj.user.memberships.exclude(session_ended_q("session")).count()
+
+    def get_review_count(self, obj):
+        return Review.objects.filter(reviewee=obj.user).count()

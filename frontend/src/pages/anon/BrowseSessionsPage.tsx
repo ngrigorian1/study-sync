@@ -96,9 +96,7 @@ export default function BrowseSessionsPage() {
           <p className="text-gray-500 text-sm">Loading sessions...</p>
         )}
 
-        {error && (
-          <p className="text-red-500 text-sm">{error}</p>
-        )}
+        {error && <p className="text-red-500 text-sm">{error}</p>}
 
         {!loading && !error && sessions.length === 0 && (
           <p className="text-gray-500 text-sm">

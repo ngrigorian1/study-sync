@@ -1,36 +1,30 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { login } from "../../api/auth";
 import { saveToken, saveUser } from "../../auth/storage";
 
 export default function LoginFormCard() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleLogin = async () => {
-    setError("");
+    setError(null);
     setLoading(true);
 
     try {
-      const data = await login(email, password);
-
-      saveToken(data.token);
-      saveUser(
-        data.user.id,
-        data.user.first_name,
-        data.user.last_name,
-        data.user.email,
-      );
-
-      window.location.href = "/sessions";
+      const { token, user } = await login(email, password);
+      saveToken(token);
+      saveUser(user.id, user.first_name);
+      navigate("/sessions");
     } catch (err) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Something went wrong. Please try again.");
-      }
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -45,9 +39,7 @@ export default function LoginFormCard() {
         Log in to Study<span className="text-ss-purple">Sync</span>
       </h2>
 
-      <p className="mt-1 text-base text-gray-500">
-        Glad to see you again!
-      </p>
+      <p className="mt-1 text-base text-gray-500">Glad to see you again!</p>
 
       {error && (
         <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
@@ -114,12 +106,14 @@ export default function LoginFormCard() {
           </div>
         </div>
 
+        {error && <p className="text-sm text-red-500">{error}</p>}
+
         <button
           onClick={handleLogin}
           disabled={loading}
-          className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600"
         >
-          {loading ? "Logging In..." : "Log In"}
+          {loading ? "Logging in..." : "Log In"}
         </button>
 
         <div className="my-2 flex items-center gap-4">

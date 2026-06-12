@@ -4,6 +4,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
+from .utils import session_has_ended, session_ended_q
+import math
 
 from .models import StudySession, SessionMembership
 from .serializers import SessionListSerializer, SessionCreateSerializer
@@ -105,19 +107,13 @@ class SessionJoinView(APIView):
                 status=status.HTTP_404_NOT_FOUND,
             )
 
-        now = timezone.now()
-        today = now.date()
-        current_time = now.time()
-
         if SessionMembership.objects.filter(user=request.user, session=session).exists():
             return Response(
                 {"error": "You have already joined this session."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        if session.session_date < today or (
-            session.session_date == today and session.end_time <= current_time
-        ):
+        if session_has_ended(session):
             return Response(
                 {"error": "This session has already ended."},
                 status=status.HTTP_400_BAD_REQUEST,
@@ -150,4 +146,81 @@ class SessionJoinView(APIView):
                 "session": session_data,
             },
             status=status.HTTP_200_OK,
+        )
+
+class UserSessionsView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, user_id):
+        if request.user.id != user_id:
+            return Response(
+                {"error": "You can only view your own sessions."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        tab = request.query_params.get("tab", "upcoming")
+        if tab not in ("upcoming", "past", "hosted"):
+            return Response(
+                {"error": "Invalid tab. Must be upcoming, past, or hosted."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            page = max(1, int(request.query_params.get("page", 1)))
+        except (TypeError, ValueError):
+            page = 1
+
+        try:
+            page_size = min(50, max(1, int(request.query_params.get("page_size", 6))))
+        except (TypeError, ValueError):
+            page_size = 6
+
+        base_qs = StudySession.objects.select_related("course", "host").annotate(
+            current_members=Count("memberships")
+        )
+
+        if tab == "hosted":
+            queryset = base_qs.filter(host=request.user).order_by(
+                "-session_date", "-start_time"
+            )
+        elif tab == "upcoming":
+            queryset = (
+                base_qs.filter(memberships__user=request.user)
+                .exclude(session_ended_q())
+                .order_by("session_date", "start_time")
+                .distinct()
+            )
+        else:  # past
+            queryset = (
+                base_qs.filter(memberships__user=request.user)
+                .filter(session_ended_q())
+                .order_by("-session_date", "-start_time")
+                .distinct()
+            )
+
+        total_count = queryset.count()
+        total_pages = math.ceil(total_count / page_size) if total_count else 1
+        offset = (page - 1) * page_size
+        page_qs = queryset[offset : offset + page_size]
+
+        joined_ids = set(
+            SessionMembership.objects.filter(user=request.user).values_list(
+                "session_id", flat=True
+            )
+        )
+
+        serializer = SessionListSerializer(
+            page_qs,
+            many=True,
+            context={"request": request, "joined_ids": joined_ids},
+        )
+
+        return Response(
+            {
+                "sessions": serializer.data,
+                "total_count": total_count,
+                "page": page,
+                "page_size": page_size,
+                "total_pages": total_pages,
+            }
         )

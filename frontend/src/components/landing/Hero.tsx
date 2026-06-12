@@ -36,14 +36,14 @@ export default function Hero() {
         </div>
 
         <div className="-mt-48 flex w-full justify-end overflow-hidden md:mt-0 md:w-[66%] md:justify-end md:overflow-visible">
-        <picture className="w-full">
-        <source media="(min-width: 768px)" srcSet={heroDesktop} />
-        <img
-            src={heroMobile}
-            alt="Students studying together"
-            className="ml-auto w-[135%] max-w-none object-contain md:w-full md:scale-110 md:origin-right"
-        />
-        </picture>
+          <picture className="w-full">
+            <source media="(min-width: 768px)" srcSet={heroDesktop} />
+            <img
+              src={heroMobile}
+              alt="Students studying together"
+              className="ml-auto w-[135%] max-w-none object-contain md:w-full md:scale-110 md:origin-right"
+            />
+          </picture>
         </div>
       </div>
     </section>

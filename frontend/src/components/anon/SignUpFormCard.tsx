@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { register } from "../../api/auth";
 import { saveToken, saveUser } from "../../auth/storage";
 
@@ -7,32 +8,30 @@ export default function SignUpFormCard() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleSignUp = async () => {
-    setError("");
+    setError(null);
     setLoading(true);
 
     try {
-      const data = await register(firstName, lastName, email, password);
-
-      saveToken(data.token);
-      saveUser(
-        data.user.id,
-        data.user.first_name,
-        data.user.last_name,
-        data.user.email,
+      const { token, user } = await register(
+        firstName,
+        lastName,
+        email,
+        password,
       );
-
-      window.location.href = "/sessions";
+      saveToken(token);
+      saveUser(user.id, user.first_name);
+      navigate("/sessions");
     } catch (err) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Something went wrong. Please try again.");
-      }
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -136,12 +135,14 @@ export default function SignUpFormCard() {
           </div>
         </div>
 
+        {error && <p className="text-sm text-red-500">{error}</p>}
+
         <button
           onClick={handleSignUp}
           disabled={loading}
-          className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600"
         >
-          {loading ? "Signing Up..." : "Sign Up"}
+          {loading ? "Signing up..." : "Sign Up"}
         </button>
 
         <div className="my-2 flex items-center gap-4">
