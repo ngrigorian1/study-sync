@@ -12,11 +12,12 @@ def format_reviewer_name(user):
 
 class ReviewSerializer(serializers.ModelSerializer):
     reviewer_name = serializers.SerializerMethodField()
+    reviewer_id = serializers.IntegerField(source="reviewer.id", read_only=True)
     created_at = serializers.DateTimeField(format="%Y-%m-%d", read_only=True)
 
     class Meta:
         model = Review
-        fields = ["id", "reviewer_name", "rating", "comment", "created_at"]
+        fields = ["id", "reviewer_name", "reviewer_id", "rating", "comment", "created_at"]
 
     def get_reviewer_name(self, obj):
         return format_reviewer_name(obj.reviewer)
