@@ -40,16 +40,16 @@ class ProfileSerializer(serializers.ModelSerializer):
     avg_rating = serializers.SerializerMethodField()
     upcoming_sessions_count = serializers.SerializerMethodField()
     review_count = serializers.SerializerMethodField()
+    date_joined = serializers.DateTimeField(source="user.date_joined", read_only=True)
 
     class Meta:
         model = Profile
         fields = [
             "user_id", "first_name", "last_name",
-            "school", "major", "class_of", "bio", "availability",
-            "avg_rating", "sessions_attended", "sessions_hosted",
+            "school", "major", "class_of", "bio", "availability", "date_joined", "avg_rating", "sessions_attended", "sessions_hosted",
             "enrolled_courses", "upcoming_sessions_count", "review_count",
         ]
-        read_only_fields = ["user_id", "first_name", "last_name", "avg_rating", "sessions_attended", "sessions_hosted", "enrolled_courses", "upcoming_sessions_count", "review_count"]
+        read_only_fields = ["user_id", "first_name", "last_name", "avg_rating", "sessions_attended", "sessions_hosted", "enrolled_courses", "upcoming_sessions_count", "review_count", "date_joined"]
         extra_kwargs = {
             "bio":          {"max_length": 500, "required": True, "allow_blank": False, "allow_null": False},
             "school":       {"required": True, "allow_blank": False, "allow_null": False},
