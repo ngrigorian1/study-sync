@@ -7,15 +7,13 @@ import SignupPage from "./pages/anon/SignupPage";
 import LoginPage from "./pages/anon/LoginPage";
 import Hero from "./components/landing/Hero";
 import Features from "./components/landing/Features";
+import ProfilePage from "./pages/ProfilePage";
 
 function App() {
   return (
     <>
       <PublicNavbar />
       <Routes>
-        <Route path="/sessions" element={<BrowseSessionsPage />} />
-        <Route path="/signup" element={<SignupPage />} />
-        <Route path="/login" element={<LoginPage />} />
         <Route
           path="/"
           element={
@@ -25,6 +23,10 @@ function App() {
             </>
           }
         />
+        <Route path="/sessions" element={<BrowseSessionsPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/profile/:userId" element={<ProfilePage />} />
       </Routes>
       <Footer />
     </>
