@@ -8,7 +8,7 @@ from .utils import session_has_ended, session_ended_q
 import math
 
 from .models import StudySession, SessionMembership
-from .serializers import SessionListSerializer, SessionCreateSerializer
+from .serializers import SessionListSerializer, SessionCreateSerializer, SessionMemberSerializer
 
 class SessionListView(APIView):
     def get_permissions(self):
@@ -224,3 +224,27 @@ class UserSessionsView(APIView):
                 "total_pages": total_pages,
             }
         )
+
+class SessionMembersView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, session_id):
+        try:
+            session = StudySession.objects.get(id=session_id)
+        except StudySession.DoesNotExist:
+            return Response(
+                {"error": "Session not found."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        memberships = list(
+            SessionMembership.objects
+            .filter(session=session)
+            .select_related("user")
+        )
+        memberships.sort(
+            key=lambda m: (0 if m.user_id == session.host_id else 1, m.join_date),
+        )
+
+        serializer = SessionMemberSerializer(memberships, many=True)
+        return Response({"members": serializer.data})
