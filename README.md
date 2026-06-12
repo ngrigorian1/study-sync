@@ -4,6 +4,16 @@
 # StudySync
 
 Here are the [Figma designs.](https://www.figma.com/design/zEsawLYCeYfgm63YY7D5lV/StudySync?node-id=10-46&t=FkxeJhT1pVCwYOH5-1).
+
+## Features
+
+- User authentication (register, login, logout)
+- Browse and search study sessions by subject, date, time, and location type
+- Create and join study sessions
+- User profiles with bio, major, school, availability, and enrolled courses
+- Reviews and ratings for study partners
+- Authenticated and public navbar with role-based rendering
+  
 ## Setup:
 
 ### Frontend
@@ -33,6 +43,7 @@ cp .env.example .env
 
 #### PostgreSQL Setup
 
+**Mac (Homebrew):**
 We are using a local database for now. If you have Homebrew installed:
 
 ```bash
@@ -40,6 +51,13 @@ brew install postgresql@16
 brew services start postgresql@16
 createdb studysync
 ```
+
+**Windows:**
+1. Download and install PostgreSQL 16 from https://www.postgresql.org/download/windows/
+2. During the installation, make sure to keep the default port (5432) and set a password.
+3. Open a terminal and run:
+```bash
+psql -U postgres -c "CREATE DATABASE studysync;"
 
 #### Configure your `.env`
 
@@ -65,9 +83,77 @@ python manage.py runserver
 ## To Run the App :
 Cd into the frontend and backend in two separate terminals, and `run npm run dev` and `python manage.py runserver` respectively. The app will run on localhost:3000/.
 
+**Terminal 1 (frontend):**
+```bash
+cd frontend
+npm run dev
+```
+
+**Terminal 2 (backend):**
+```bash
+cd backend
+source venv/bin/activate   # Mac
+venv\Scripts\activate      # Windows
+python manage.py runserver
+```
+
+The app will now run on [localhost:3000](http://localhost:3000).
+
 ## Technologies Used
 
-* **Frontend:** React, TypeScript, Tailwind CSS v4.0, Vite
-* **Backend:** Python, Django
-* **Database:** PostgreSQL
-* **Design & Tools:** Figma, Git, GitHub
+- **Frontend:** React, TypeScript, Tailwind CSS v4.0, Vite
+- **Backend:** Python, Django
+- **Database:** PostgreSQL
+- **Design & Tools:** Figma, Git, GitHub
+Sonnet 4.6 Low
+
+## Project Structure
+
+```
+studysync/
+├── frontend/
+│   ├── public/               # Images and icons
+│   ├── src/
+│   │   ├── api/              # API call definitions
+│   │   ├── assets/           # Static assets
+│   │   ├── components/
+│   │   │   ├── anon/         # Public components (navbar, login, signup)
+│   │   │   └── auth/         # Authenticated components (auth navbar)
+│   │   ├── pages/
+│   │   │   └── anon/         # Public pages (login, signup, browse sessions)
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   └── index.html
+└── backend/
+    ├── courses/              # Courses Django app
+    │   ├── models.py
+    │   ├── views.py
+    │   └── admin.py
+    ├── sessions/             # Sessions Django app
+    │   ├── models.py
+    │   ├── views.py
+    │   ├── serializers.py
+    │   └── urls.py
+    ├── studysync_backend/    # Django project settings
+    │   ├── settings.py
+    │   └── asgi.py
+    ├── manage.py
+    └── requirements.txt
+```
+
+## Database Models
+
+| Model | Description | Key Fields |
+|-------|-------------|------------|
+| User | Built-in Django user model | first_name, last_name, email, password |
+| StudySession | A study session | title, course, session_date, start_time, end_time, location_type, max_members |
+| SessionMembership | Tracks who joined which session | user, session, join_date |
+| Course | A course like CS110 | course_code, course_name, subject |
+
+## Team Members
+
+| Name | GitHub |
+|------|--------|
+| Natalie | [@ngrigorian1](https://github.com/ngrigorian1) |
+| Neha | [@nlloy005-commits](https://github.com/nlloy005-commits) |
+| Heli | [@helivagh](https://github.com/helivagh) |
