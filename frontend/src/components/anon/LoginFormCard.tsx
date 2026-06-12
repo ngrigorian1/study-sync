@@ -41,6 +41,12 @@ export default function LoginFormCard() {
 
       <p className="mt-1 text-base text-gray-500">Glad to see you again!</p>
 
+      {error && (
+        <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
+          {error}
+        </p>
+      )}
+
       <div className="mt-6 flex flex-col gap-6">
         <div>
           <label className="text-base font-bold text-black">Email</label>
