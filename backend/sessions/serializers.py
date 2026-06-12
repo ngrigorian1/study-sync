@@ -151,3 +151,15 @@ class SessionCreateSerializer(serializers.Serializer):
 
         joined_ids = {session.id}
         return SessionListSerializer(session, context={"request": request, "joined_ids": joined_ids}).data
+
+class SessionMemberSerializer(serializers.Serializer):
+    user_id = serializers.IntegerField(source="user.id")
+    name = serializers.SerializerMethodField()
+
+    def get_name(self, membership):
+        user = membership.user
+        first = user.first_name
+        last = user.last_name
+        if first and last:
+            return f"{first} {last[0]}."
+        return "User"
