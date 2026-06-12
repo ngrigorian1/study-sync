@@ -19,16 +19,15 @@ function App() {
   const location = useLocation();
 
   useEffect(() => {
-  const token = getToken();
-  if (!token) return;
-  
-  getMe(token)
-    .then((data) => setUser(data))
-    .catch(() => {
-      clearAuth();
-      setUser(null);
-    });
-}, [location.pathname]);
+    const token = getToken();
+    if (!token) return;
+    getMe(token)
+      .then((data) => setUser(data))
+      .catch(() => {
+        clearAuth();
+        setUser(null);
+      });
+  }, [location.pathname]);
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -41,6 +40,7 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/profile/:userId" element={<ProfilePage />} />
+          <Route path="/about" element={<Features />} />
         </Routes>
       </main>
       <Footer />
