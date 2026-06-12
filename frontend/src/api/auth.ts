@@ -91,3 +91,17 @@ export async function getMe(token: string): Promise<AuthUser> {
 
   return data;
 }
+
+export async function logout(token: string): Promise<void> {
+  const base = import.meta.env.VITE_API_URL;
+  const res = await fetch(`${base}/api/auth/logout/`, {
+    method: "POST",
+    headers: { Authorization: `Token ${token}` },
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(parseApiError(data, "Logout failed. Please try again."));
+  }
+}
