@@ -1,18 +1,40 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { register } from "../../api/auth";
+import { saveToken, saveUser } from "../../auth/storage";
 
 export default function SignUpFormCard() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-  const handleSignUp = () => {
-    console.log("TODO: call POST /api/auth/signup", {
-      firstName,
-      lastName,
-      email,
-      password,
-    });
+  const handleSignUp = async () => {
+    setError(null);
+    setLoading(true);
+
+    try {
+      const { token, user } = await register(
+        firstName,
+        lastName,
+        email,
+        password,
+      );
+      saveToken(token);
+      saveUser(user.id, user.first_name);
+      navigate("/sessions");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -68,7 +90,7 @@ export default function SignUpFormCard() {
                 d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
               />
             </svg>
-            
+
             <input
               type="email"
               placeholder="johndoe@email.com"
@@ -107,11 +129,14 @@ export default function SignUpFormCard() {
           </div>
         </div>
 
+        {error && <p className="text-sm text-red-500">{error}</p>}
+
         <button
           onClick={handleSignUp}
+          disabled={loading}
           className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600"
         >
-          Sign Up
+          {loading ? "Signing up..." : "Sign Up"}
         </button>
 
         <div className="my-2 flex items-center gap-4">

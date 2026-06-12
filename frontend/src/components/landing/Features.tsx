@@ -43,8 +43,7 @@ export default function Features() {
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <h2 className="josefin-heading text-4xl font-semibold leading-tight text-black md:text-5xl">
-            Find sessions that{" "}
-            <span className="text-ss-purple">fit you.</span>
+            Find sessions that <span className="text-ss-purple">fit you.</span>
           </h2>
 
           <p className="mt-3 text-sm text-gray-500 md:text-base">
@@ -65,9 +64,7 @@ export default function Features() {
                 className={`${feature.iconClass} mb-8 object-contain`}
               />
 
-              <h3 className="text-lg font-bold text-black">
-                {feature.title}
-              </h3>
+              <h3 className="text-lg font-bold text-black">{feature.title}</h3>
 
               <p className="mt-2 text-base leading-7 text-gray-600">
                 {feature.description}

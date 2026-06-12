@@ -1,14 +1,33 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { login } from "../../api/auth";
+import { saveToken, saveUser } from "../../auth/storage";
 
 export default function LoginFormCard() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-  const handleLogin = () => {
-    console.log("TODO: call POST /api/auth/login", {
-      email,
-      password,
-    });
+  const handleLogin = async () => {
+    setError(null);
+    setLoading(true);
+
+    try {
+      const { token, user } = await login(email, password);
+      saveToken(token);
+      saveUser(user.id, user.first_name);
+      navigate("/sessions");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -20,9 +39,7 @@ export default function LoginFormCard() {
         Log in to Study<span className="text-ss-purple">Sync</span>
       </h2>
 
-      <p className="mt-1 text-base text-gray-500">
-        Glad to see you again!
-      </p>
+      <p className="mt-1 text-base text-gray-500">Glad to see you again!</p>
 
       <div className="mt-6 flex flex-col gap-6">
         <div>
@@ -83,11 +100,14 @@ export default function LoginFormCard() {
           </div>
         </div>
 
+        {error && <p className="text-sm text-red-500">{error}</p>}
+
         <button
           onClick={handleLogin}
+          disabled={loading}
           className="mx-auto mt-2 w-[82%] rounded-md bg-ss-purple py-3 text-base font-bold text-white hover:bg-purple-600"
         >
-          Log In
+          {loading ? "Logging in..." : "Log In"}
         </button>
 
         <div className="my-2 flex items-center gap-4">

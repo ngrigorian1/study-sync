@@ -25,8 +25,6 @@ function App() {
             </>
           }
         />
-        <Route path="/sessions" element={<BrowseSessionsPage />} />
-        <Route path="/signup" element={<SignupPage />} />
       </Routes>
       <Footer />
     </>
