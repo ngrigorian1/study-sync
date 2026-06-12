@@ -20,7 +20,7 @@ function App() {
   useEffect(() => {
     const token = getToken();
     if (!token) {
-      setUser(null); 
+      setUser(null);
       return;
     }
     getMe(token)
@@ -32,25 +32,27 @@ function App() {
   }, [location.pathname]);
 
   return (
-    <>
+    <div className="flex min-h-svh flex-col">
       {user ? <AuthNavbar user={user} /> : <PublicNavbar />}
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <>
-              <Hero />
-              <Features />
-            </>
-          }
-        />
-        <Route path="/sessions" element={<BrowseSessionsPage />} />
-        <Route path="/signup" element={<SignupPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/profile/:userId" element={<ProfilePage />} />
-      </Routes>
+      <main className="flex-1">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero />
+                <Features />
+              </>
+            }
+          />
+          <Route path="/sessions" element={<BrowseSessionsPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/profile/:userId" element={<ProfilePage />} />
+        </Routes>
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
 
