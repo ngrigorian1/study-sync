@@ -7,6 +7,9 @@ import Footer from "./components/Footer";
 import BrowseSessionsPage from "./pages/anon/BrowseSessionsPage";
 import SignupPage from "./pages/anon/SignupPage";
 import LoginPage from "./pages/anon/LoginPage";
+import Hero from "./components/landing/Hero";
+import Features from "./components/landing/Features";
+import ProfilePage from "./pages/ProfilePage";
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -27,9 +30,19 @@ function App() {
     <>
       {isAuthenticated ? <AuthNavbar /> : <PublicNavbar />}
       <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <Hero />
+              <Features />
+            </>
+          }
+        />
         <Route path="/sessions" element={<BrowseSessionsPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/profile/:userId" element={<ProfilePage />} />
       </Routes>
       <Footer />
     </>

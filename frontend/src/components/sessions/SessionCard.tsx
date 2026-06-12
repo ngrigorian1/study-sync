@@ -2,9 +2,11 @@ import type { Session } from "../../api/sessions";
 
 type Props = {
   session: Session;
+  onJoin?: (sessionId: number) => void;
+  joinLoading?: boolean;
 };
 
-export default function SessionCard({ session }: Props) {
+export default function SessionCard({ session, onJoin, joinLoading }: Props) {
   const {
     title,
     course,
@@ -40,7 +42,11 @@ export default function SessionCard({ session }: Props) {
   let joinStyle = "bg-ss-green hover:bg-green-600 text-white";
   let joinDisabled = false;
 
-  if (user_has_joined) {
+  if (joinLoading) {
+    joinLabel = "Joining...";
+    joinStyle = "bg-gray-300 text-gray-500 cursor-not-allowed";
+    joinDisabled = true;
+  } else if (user_has_joined) {
     joinLabel = "Joined";
     joinStyle = "bg-green-800 text-white cursor-default";
     joinDisabled = true;
@@ -97,6 +103,7 @@ export default function SessionCard({ session }: Props) {
           </span>
           <button
             disabled={joinDisabled}
+            onClick={() => onJoin?.(session.id)}
             className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${joinStyle}`}
           >
             {joinLabel}
