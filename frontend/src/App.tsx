@@ -20,10 +20,7 @@ function App() {
 
   useEffect(() => {
     const token = getToken();
-    if (!token) {
-      setUser(null);
-      return;
-    }
+    if (!token) return;
     getMe(token)
       .then((data) => setUser(data))
       .catch(() => {
@@ -37,20 +34,13 @@ function App() {
       {user ? <AuthNavbar user={user} /> : <PublicNavbar />}
       <main className="flex-1">
         <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <Hero />
-                <Features />
-              </>
-            }
-          />
+          <Route path="/" element={<><Hero /><Features /></>} />
           <Route path="/sessions" element={<BrowseSessionsPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/profile/:userId" element={<ProfilePage />} />
+          <Route path="/about" element={<Features />} />
         </Routes>
       </main>
       <Footer />
