@@ -22,7 +22,7 @@ export default function PublicProfileCard({ userId }: { userId: number }) {
   if (!profile) return null;
 
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl p-6 w-full max-w-md">
+    <div className="bg-white border border-gray-200 rounded-2xl p-6 w-full">
       <div className="flex items-center gap-4 mb-4">
         <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center">
           <User className="text-purple-500 w-10 h-10" />
