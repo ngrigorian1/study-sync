@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { fetchSessions, joinSession } from "../../api/sessions";
 import type { Session } from "../../api/sessions";
 import SessionCard from "../../components/sessions/SessionCard";
@@ -6,9 +7,9 @@ import FilterBar from "../../components/sessions/FilterBar";
 import FiltersDropdown from "../../components/sessions/FiltersDropdown";
 import SearchBar from "../../components/sessions/SearchBar";
 import BrowseHero from "../../components/sessions/BrowseHero";
-import { useNavigate } from "react-router-dom";
-import { getToken } from "../../auth/storage";
 import CreateSessionModal from "../../components/sessions/CreateSessionModal";
+import SessionMembersModal from "../../components/sessions/SessionMembersModal";
+import { getToken } from "../../auth/storage";
 
 type ViewMode = "all" | "popular" | "recommended";
 type LocationFilter = "in_person" | "virtual" | "";
@@ -28,9 +29,11 @@ export default function BrowseSessionsPage() {
   const [error, setError] = useState<string | null>(null);
 
   const [debouncedSearch, setDebouncedSearch] = useState(search);
-
   const [modalOpen, setModalOpen] = useState(false);
   const [joiningId, setJoiningId] = useState<number | null>(null);
+  const [selectedSessionId, setSelectedSessionId] = useState<number | null>(
+    null,
+  );
 
   const navigate = useNavigate();
 
@@ -39,6 +42,7 @@ export default function BrowseSessionsPage() {
       navigate("/signup");
       return;
     }
+
     setModalOpen(true);
   }
 
@@ -49,12 +53,14 @@ export default function BrowseSessionsPage() {
 
   async function handleJoin(sessionId: number) {
     const token = getToken();
+
     if (!token) {
       navigate("/signup");
       return;
     }
 
     setJoiningId(sessionId);
+
     try {
       const updated = await joinSession(token, sessionId);
       setSessions((prev) =>
@@ -106,8 +112,7 @@ export default function BrowseSessionsPage() {
     <>
       <BrowseHero />
 
-      <main className="max-w-6xl mx-auto px-4 py-8 flex flex-col gap-6">
-        {/* Search bar and filters */}
+      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8">
         <div className="flex flex-wrap items-center gap-3">
           <div className="w-full md:flex-1">
             <SearchBar value={search} onChange={setSearch} />
@@ -120,14 +125,13 @@ export default function BrowseSessionsPage() {
 
           <button
             onClick={handleCreateClick}
-            className="flex items-center gap-1.5 bg-ss-purple hover:bg-purple-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors whitespace-nowrap"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-ss-purple px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-purple-600"
           >
             <span className="text-base leading-none">+</span>
             Create Session
           </button>
         </div>
 
-        {/* Filter chips */}
         <FilterBar
           view={view}
           locationFilter={locationFilter}
@@ -135,15 +139,14 @@ export default function BrowseSessionsPage() {
           onLocationChange={setLocationFilter}
         />
 
-        {/* Results */}
         {loading && (
-          <p className="text-gray-500 text-sm">Loading sessions...</p>
+          <p className="text-sm text-gray-500">Loading sessions...</p>
         )}
 
-        {error && <p className="text-red-500 text-sm">{error}</p>}
+        {error && <p className="text-sm text-red-500">{error}</p>}
 
         {!loading && !error && sessions.length === 0 && (
-          <p className="text-gray-500 text-sm">
+          <p className="text-sm text-gray-500">
             No sessions found. Try adjusting your filters.
           </p>
         )}
@@ -156,16 +159,25 @@ export default function BrowseSessionsPage() {
                 session={session}
                 onJoin={handleJoin}
                 joinLoading={joiningId === session.id}
+                onViewMembers={setSelectedSessionId}
               />
             ))}
           </div>
         )}
       </main>
+
       <CreateSessionModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         onCreated={handleSessionCreated}
       />
+
+      {selectedSessionId && (
+        <SessionMembersModal
+          sessionId={selectedSessionId}
+          onClose={() => setSelectedSessionId(null)}
+        />
+      )}
     </>
   );
 }

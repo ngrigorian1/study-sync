@@ -4,9 +4,15 @@ type Props = {
   session: Session;
   onJoin?: (sessionId: number) => void;
   joinLoading?: boolean;
+  onViewMembers?: (sessionId: number) => void;
 };
 
-export default function SessionCard({ session, onJoin, joinLoading }: Props) {
+export default function SessionCard({
+  session,
+  onJoin,
+  joinLoading,
+  onViewMembers,
+}: Props) {
   const {
     title,
     course,
@@ -57,8 +63,10 @@ export default function SessionCard({ session, onJoin, joinLoading }: Props) {
   }
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-4 flex flex-col gap-3 shadow-sm">
-      {/* rating */}
+    <div
+      onClick={() => onViewMembers?.(session.id)}
+      className="flex cursor-pointer flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:shadow-md"
+    >
       <div className="flex justify-end">
         {avg_member_rating !== null ? (
           <span className="flex items-center gap-1 text-sm font-medium text-yellow-500">
@@ -69,42 +77,44 @@ export default function SessionCard({ session, onJoin, joinLoading }: Props) {
         )}
       </div>
 
-      {/* title and course */}
       <div>
-        <p className="font-semibold text-gray-900 leading-snug">{title}</p>
-        <p className="text-sm text-gray-500 mt-0.5">{course}</p>
+        <p className="font-semibold leading-snug text-gray-900">{title}</p>
+        <p className="mt-0.5 text-sm text-gray-500">{course}</p>
       </div>
 
-      {/* date, time, location */}
       <div className="flex flex-col gap-1 text-sm text-gray-600">
         <span className="flex items-center gap-1.5">
-          <img src="/calendar.svg" className="w-4 h-4" alt="" />
+          <img src="/calendar.svg" className="h-4 w-4" alt="" />
           {formattedDate}
         </span>
         <span className="flex items-center gap-1.5">
-          <img src="/time.svg" className="w-4 h-4" alt="" />
+          <img src="/time.svg" className="h-4 w-4" alt="" />
           {formatTime(start_time)} – {formatTime(end_time)}
         </span>
         <span className="flex items-center gap-1.5">
-          <img src="/location-pin.svg" className="w-4 h-4" alt="" />
+          <img src="/location-pin.svg" className="h-4 w-4" alt="" />
           {location_type === "virtual" ? "Virtual" : "In-Person"}
         </span>
       </div>
 
-      {/* host, members, joinbutton */}
-      <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
+      <div className="mt-auto flex items-center justify-between border-t border-gray-100 pt-3">
         <div>
           <p className="text-xs text-gray-400">Host</p>
           <p className="text-sm font-medium text-gray-700">{host_name}</p>
         </div>
+
         <div className="flex items-center gap-3">
           <span className="text-sm text-gray-500">
             {current_members}/{max_members} members
           </span>
+
           <button
             disabled={joinDisabled}
-            onClick={() => onJoin?.(session.id)}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${joinStyle}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onJoin?.(session.id);
+            }}
+            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${joinStyle}`}
           >
             {joinLabel}
           </button>
