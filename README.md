@@ -105,8 +105,7 @@ The app will now run on [localhost:3000](http://localhost:3000).
 - **Frontend:** React, TypeScript, Tailwind CSS v4.0, Vite
 - **Backend:** Python, Django
 - **Database:** PostgreSQL
-- **Design & Tools:** Figma, Git, GitHub
-Sonnet 4.6 Low
+- **Design & Tools:** Figma, Git, GitHub, Sonnet 4.6, ChatGPT
 
 ## Project Structure
 
@@ -179,7 +178,7 @@ studysync/
 - Documentation and project coordination
 
 # AI Usage
-## ChatGPT was used for various unimportant parts of the project such as:
+## ChatGPT/Claude was used for various unimportant parts of the project such as:
 - Explain programming concepts and debugging errors
 - Assist with how to break down frontend and backend implementation into smaller issues
 - Suggest UI improvements and component structures
