@@ -2,6 +2,7 @@
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=23789080&assignment_repo_type=AssignmentRepo)
 
 # StudySync
+StudySync is a web application designed to help students connect with peers, create study groups, and collaborate effectively. Users can browse available study sessions, create their own sessions, join sessions hosted by others, manage their academic profiles, and review study partners. The platform aims to make finding study opportunities easier while fostering collaboration among students enrolled in similar courses.
 
 Here are the [Figma designs.](https://www.figma.com/design/zEsawLYCeYfgm63YY7D5lV/StudySync?node-id=10-46&t=FkxeJhT1pVCwYOH5-1).
 
@@ -157,3 +158,30 @@ studysync/
 | Natalie | [@ngrigorian1](https://github.com/ngrigorian1) |
 | Neha | [@nlloy005-commits](https://github.com/nlloy005-commits) |
 | Heli | [@helivagh](https://github.com/helivagh) |
+
+## Team Member Contributions
+# Natalie Grigorian
+- Backend API development
+- Authentication endpoints
+- Session endpoints
+- Profile endpoints
+- Sessions and Reviews page modal creations
+# Neha Lloyd
+- Frontend UI development
+- Session browsing and filtering
+- User experience improvements
+- Testing and bug fixes
+# Heli Vaghasia
+- Database schema design
+- Dashboard implementation
+- Created multiple reusable components for Browse Sessions, Dashboard, and SignUp/LogIn pages
+- Dashboard page modal creation for Up Next card
+- Documentation and project coordination
+
+## AI Usage
+# ChatGPT was used for various unimportant parts of the project such as:
+- Explain programming concepts and debugging errors
+- Assist with how to break down frontend and backend implementation into smaller issues
+- Suggest UI improvements and component structures
+
+All AI-generated suggestions were reviewed, tested, and modified by team members before being incorporated into the project. Final design decisions, implementation choices, testing, and project requirements were completed by the development team.
