@@ -159,27 +159,27 @@ studysync/
 | Neha | [@nlloy005-commits](https://github.com/nlloy005-commits) |
 | Heli | [@helivagh](https://github.com/helivagh) |
 
-## Team Member Contributions
-# Natalie Grigorian
+# Team Member Contributions
+## Natalie Grigorian
 - Backend API development
 - Authentication endpoints
 - Session endpoints
 - Profile endpoints
 - Sessions and Reviews page modal creations
-# Neha Lloyd
+## Neha Lloyd
 - Frontend UI development
 - Session browsing and filtering
 - User experience improvements
 - Testing and bug fixes
-# Heli Vaghasia
+## Heli Vaghasia
 - Database schema design
 - Dashboard implementation
 - Created multiple reusable components for Browse Sessions, Dashboard, and SignUp/LogIn pages
 - Dashboard page modal creation for Up Next card
 - Documentation and project coordination
 
-## AI Usage
-# ChatGPT was used for various unimportant parts of the project such as:
+# AI Usage
+## ChatGPT was used for various unimportant parts of the project such as:
 - Explain programming concepts and debugging errors
 - Assist with how to break down frontend and backend implementation into smaller issues
 - Suggest UI improvements and component structures
